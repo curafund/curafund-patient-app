@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { TESTNET_PASSPHRASE, readNetworkConfig } from "@/lib/stellar";
+import { Buffer } from "buffer";
+import { TESTNET_PASSPHRASE, readNetworkConfig, readPlanIds, toClaimView } from "@/lib/stellar";
 
 const REGISTRY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const WALLET = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
@@ -62,5 +63,35 @@ describe("readNetworkConfig", () => {
     expect(() =>
       readNetworkConfig({ EXPO_PUBLIC_REGISTRY_CONTRACT_ID: REGISTRY, EXPO_PUBLIC_WALLET_CONTRACT_ID: "C123" }),
     ).toThrow(/WALLET_CONTRACT_ID is not a contract id/);
+  });
+});
+
+describe("readPlanIds", () => {
+  it("reads a comma-separated list, trimming spaces and repeats", () => {
+    expect(readPlanIds("basic, family_plus ,basic")).toEqual(["basic", "family_plus"]);
+  });
+
+  it("drops ids a contract symbol cannot hold, and handles a missing list", () => {
+    expect(readPlanIds("basic,,two words,é,x".concat("y".repeat(32)))).toEqual(["basic"]);
+    expect(readPlanIds(undefined)).toEqual([]);
+  });
+});
+
+describe("toClaimView", () => {
+  it("turns a contract claim into plain values with a hex receipt hash", () => {
+    expect(
+      toClaimView({
+        id: 3n,
+        patient: "GPATIENT",
+        clinic: "GCLINIC",
+        plan_id: "basic",
+        service: "consult",
+        amount: 50_000_000n,
+        receipt_hash: Buffer.alloc(32, 0x0f),
+        year: 2026,
+        requested_at: 1_796_045_055n,
+        status: { tag: "Pending", values: undefined },
+      }),
+    ).toMatchObject({ id: 3n, planId: "basic", amount: 50_000_000n, receiptHash: "0f".repeat(32), status: "Pending" });
   });
 });
