@@ -36,6 +36,12 @@
     "privacyTitle": "Your health stays private",
     "privacyBody": "CuraFund never asks for your name, phone number or diagnosis. A payment records only the plan, the clinic, the service and the price."
   },
+  "keys": {
+    "unlockPrompt": "Unlock your CuraFund key to sign",
+    "noLock": "Set a screen lock (PIN, fingerprint or face) on this phone first. CuraFund keeps your key behind it.",
+    "cancelled": "Signing was cancelled, so nothing was sent.",
+    "missing": "Your CuraFund key is not on this phone any more."
+  },
   "errors": {
     "wallet": {
       "1": "This plan is no longer offered. Choose another plan.",
