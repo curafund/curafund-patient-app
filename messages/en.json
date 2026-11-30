@@ -1,0 +1,55 @@
+{
+  "site": {
+    "name": "CuraFund",
+    "testnetBanner": "Testnet only. CuraFund is being built and tested: no real money moves."
+  },
+  "welcome": {
+    "title": "Care your family has already paid for",
+    "lead": "You, or a relative abroad, add money to your CuraFund health plan. At a partner clinic you show your code, check what the clinic asks for, and approve. The clinic is paid from your plan at once. No cash to carry.",
+    "exampleLabel": "Example of what you see at the clinic",
+    "exampleBalanceLabel": "Your plan balance",
+    "exampleBalance": "425000000",
+    "exampleUsage": "Consultations: 4 of 6 left this year",
+    "exampleWaiting": "Waiting for you",
+    "exampleClaim": "Lekki Family Clinic asks for a general consultation.",
+    "exampleAmount": "50000000",
+    "exampleAfterLabel": "Your balance after",
+    "exampleAfter": "375000000",
+    "approve": "Approve and pay {amount}",
+    "decline": "Decline",
+    "exampleNote": "This is an example. Buttons work once the CuraFund contracts are live on testnet.",
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "title": "Choose a plan",
+        "body": "Each plan lists the services it covers, the fixed price of each, and how many times a year you can use it."
+      },
+      {
+        "title": "Family adds money",
+        "body": "Send a link to a relative or employer. They add money from their own Stellar wallet, and it can only be spent on your care at partner clinics or returned to you."
+      },
+      {
+        "title": "You approve each visit",
+        "body": "The clinic asks for the plan's price. Nothing is paid until you approve on your phone, and you can always decline."
+      }
+    ],
+    "privacyTitle": "Your health stays private",
+    "privacyBody": "CuraFund never asks for your name, phone number or diagnosis. A payment records only the plan, the clinic, the service and the price."
+  },
+  "errors": {
+    "wallet": {
+      "1": "This plan is no longer offered. Choose another plan.",
+      "2": "You already have a CuraFund plan.",
+      "3": "You do not have a CuraFund plan yet. Choose a plan first.",
+      "4": "Enter an amount greater than zero.",
+      "5": "This clinic is no longer a CuraFund partner, so it cannot be paid. Decline the claim.",
+      "8": "This claim could not be found. Ask the clinic to send it again.",
+      "9": "You have already approved or declined this claim.",
+      "10": "Your plan balance is too low. Ask a sponsor to add money, then approve again.",
+      "11": "This claim is for another patient. Decline it and tell the clinic.",
+      "12": "CuraFund has paused payments to clinics for now. You can still decline claims and withdraw.",
+      "13": "The amount is too large. Enter a smaller amount."
+    },
+    "fallback": "Something went wrong (error {code}). Try again; if it keeps happening, contact CuraFund."
+  }
+}
