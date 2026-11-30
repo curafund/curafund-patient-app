@@ -2,6 +2,15 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-11-30: The patient's key lives on the phone
+
+- Status: accepted (chosen by the project owner)
+- Context: the patient signs claim approvals, so whoever holds the key controls the plan money. Stellar Wallets Kit is web only.
+- Options: a key made on the phone and kept in secure storage behind the phone's lock; WalletConnect to a mobile wallet such as LOBSTR; a SEP-7 hand-off to another wallet app for each signature.
+- Decision: the app creates the key on the phone and keeps it in `expo-secure-store`, which asks for the phone's fingerprint, face or PIN before the key is read. On testnet the account is funded by Friendbot.
+- Reason: patients need no second app and no crypto knowledge; it works on a mid-range Android phone; there is no external WalletConnect account to run.
+- Consequences: a lost or reset phone loses access to the key, so a recovery path (a backup phrase or a sponsor-held recovery signer) is required before mainnet; it is an open question for M4's threat model. Mainnet accounts cannot be funded by Friendbot and will need sponsored reserves. The web build stores the key in the browser and is a testnet preview only.
+
 ## 2026-11-30: The sponsor link is built for one sponsor
 
 - Status: accepted
