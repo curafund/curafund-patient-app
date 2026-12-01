@@ -6,6 +6,8 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- Decision: the web build stays a developer preview with a warning on every screen (T7); issues #12 (withdraw cap) and #13 (preview warning).
+
 - M4 Wave-ready:
   - `SECURITY.md` points to the shared threat model in `curafund-contracts`.
   - 8 issues (#3 to #10) written from the threat model, the project plan's starter issues and recorded gaps, each with files, acceptance criteria and a complexity label (25 across the three repos).
