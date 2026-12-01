@@ -5,6 +5,7 @@ import { NavigationProvider, useNavigation } from "@/components/Navigation";
 import { PatientSessionProvider, usePatient } from "@/components/PatientSession";
 import { AskSponsor } from "@/screens/AskSponsor";
 import { ChoosePlan } from "@/screens/ChoosePlan";
+import { History } from "@/screens/History";
 import { MyCode } from "@/screens/MyCode";
 import { MyPlan } from "@/screens/MyPlan";
 import { ReviewClaim } from "@/screens/ReviewClaim";
@@ -56,6 +57,8 @@ function PatientScreens() {
       return <AskSponsor />;
     case "withdraw":
       return <Withdraw />;
+    case "history":
+      return <History />;
     default:
       return <MyPlan />;
   }

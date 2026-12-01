@@ -139,6 +139,20 @@
     "shareFailed": "The link could not be shared from this phone. Copy it from below instead.",
     "validity": "The link works for 24 hours, until the sponsor's account makes another payment first. Then make a new one."
   },
+  "historyScreen": {
+    "title": "History",
+    "lead": "Money added to your plan, paid to clinics and withdrawn, by month. Each month's totals are your spending report.",
+    "loading": "Reading your history…",
+    "empty": "Nothing has happened on your plan in the last 7 days.",
+    "summary": "Received {received} · Spent on care {spent} · Withdrawn {withdrawn}",
+    "funded": "Added by sponsor {sponsor}",
+    "paid": "{service} at clinic {clinic}",
+    "declined": "Declined: {service} at clinic {clinic}",
+    "withdrawn": "Withdrawn to your account",
+    "nothingPaid": "not paid",
+    "retention": "History covers the last 7 days. Older months need the CuraFund history service, which is not available yet.",
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",
