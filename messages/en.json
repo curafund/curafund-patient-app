@@ -91,6 +91,23 @@
     "addressLabel": "Your CuraFund address, if the clinic types it",
     "privacy": "The code holds only your CuraFund address: no name, phone number or health detail."
   },
+  "review": {
+    "title": "Review claim",
+    "loading": "Reading the claim…",
+    "clinic": "Clinic",
+    "service": "Service",
+    "price": "Plan price",
+    "requested": "Asked for",
+    "balanceAfter": "Your balance after",
+    "tooLow": "Not enough in your plan",
+    "approve": "Approve and pay {amount}",
+    "decline": "Decline",
+    "paid": "Paid {amount} to the clinic from your plan.",
+    "declined": "Declined. Nothing was paid, and this use does not count toward your yearly limit.",
+    "alreadyPaid": "You already approved this claim and the clinic was paid.",
+    "alreadyDeclined": "You already declined this claim.",
+    "backHome": "Back to my plan"
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",

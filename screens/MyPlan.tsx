@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useNavigation } from "@/components/Navigation";
 import { useReadyPatient } from "@/components/PatientSession";
 import { Button, Card, Heading, MONO, Screen, useStyles } from "@/components/ui";
@@ -122,7 +122,13 @@ export function MyPlan() {
             </Text>
           )}
           {loaded.waiting.map((claim) => (
-            <View key={claim.id.toString()} style={[s.card, { borderColor: p.turmeric, borderWidth: 2 }]}>
+            <Pressable
+              key={claim.id.toString()}
+              accessibilityRole="button"
+              accessibilityLabel={t.waitingLabel.replace("{service}", serviceName(claim.service)).replace("{amount}", formatAmount(claim.amount, messages.asset))}
+              onPress={() => go({ name: "review", claimId: claim.id })}
+              style={[s.card, { borderColor: p.turmeric, borderWidth: 2 }]}
+            >
               <Text style={{ color: p.turmeric, fontSize: fontSize.small, fontWeight: "600" }}>{t.waiting}</Text>
               <Text style={[s.body, { marginTop: space.xs }]}>
                 {t.clinicAsks.replace("{clinic}", shortAddress(claim.clinic)).replace("{service}", serviceName(claim.service))}
@@ -130,7 +136,8 @@ export function MyPlan() {
               <Text style={{ color: p.ink, fontFamily: MONO, fontSize: fontSize.h2, fontWeight: "600", marginTop: space.xs }}>
                 {formatAmount(claim.amount, messages.asset)}
               </Text>
-            </View>
+              <Text style={[s.backText, { marginTop: space.sm }]}>{t.review}</Text>
+            </Pressable>
           ))}
 
           <Card label={t.balanceLabel}>

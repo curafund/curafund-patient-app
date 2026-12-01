@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAmount, groupAddress, parseAmount, shortAddress } from "@/lib/format";
+import { formatAmount, formatEventTime, formatUtcTime, groupAddress, parseAmount, shortAddress } from "@/lib/format";
 
 const ADDRESS = "GBRPYHIL2CI3FNQ4BXLFMNDLFJUNPU2HY3ZMFSHONUCEOASW7QC7OX2H";
 
@@ -56,5 +56,23 @@ describe("shortAddress", () => {
   it("keeps the first and last four characters", () => {
     expect(shortAddress(ADDRESS)).toBe("GBRP…OX2H");
     expect(shortAddress("nope")).toBe("nope");
+  });
+});
+
+describe("formatUtcTime", () => {
+  it("shows a ledger time in UTC to the minute", () => {
+    expect(formatUtcTime(1_767_225_600n)).toBe("2026-01-01 00:00 UTC");
+    expect(formatUtcTime(1_796_045_055n)).toBe("2026-11-30 13:24 UTC");
+  });
+
+  it("refuses a negative time", () => {
+    expect(() => formatUtcTime(-1n)).toThrow(RangeError);
+  });
+});
+
+describe("formatEventTime", () => {
+  it("shows an RPC event time the same way, and refuses text that is not a time", () => {
+    expect(formatEventTime("2026-11-30T13:24:15Z")).toBe("2026-11-30 13:24 UTC");
+    expect(() => formatEventTime("yesterday")).toThrow(RangeError);
   });
 });

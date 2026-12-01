@@ -6,6 +6,7 @@ import { PatientSessionProvider, usePatient } from "@/components/PatientSession"
 import { ChoosePlan } from "@/screens/ChoosePlan";
 import { MyCode } from "@/screens/MyCode";
 import { MyPlan } from "@/screens/MyPlan";
+import { ReviewClaim } from "@/screens/ReviewClaim";
 import { Welcome } from "@/screens/Welcome";
 import { paletteFor } from "@/lib/theme";
 
@@ -47,6 +48,8 @@ function PatientScreens() {
       return <ChoosePlan />;
     case "code":
       return <MyCode />;
+    case "review":
+      return <ReviewClaim claimId={route.claimId} />;
     default:
       return <MyPlan />;
   }
