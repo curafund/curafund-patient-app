@@ -55,6 +55,41 @@
     "confirmed": "Done.",
     "failed": "The network did not accept this. Check your connection and try again."
   },
+  "asset": "USDC",
+  "home": {
+    "title": "My plan",
+    "loading": "Reading your plan…",
+    "retry": "Try again",
+    "noPlan": "You do not have a CuraFund plan yet. Choose one to start: family or an employer can then add money to it.",
+    "choosePlan": "Choose a plan",
+    "paused": "CuraFund has paused payments to clinics for now. You can still decline claims and withdraw.",
+    "waiting": "Waiting for you",
+    "waitingLabel": "Claim waiting for you: {service}, {amount}. Opens the review.",
+    "clinicAsks": "Clinic {clinic} asks for: {service}",
+    "review": "Review the claim",
+    "balanceLabel": "Your plan balance",
+    "plan": "Plan {plan}",
+    "usesLeft": "{service}: {remaining} of {max} left this year",
+    "myCode": "Show my code to the clinic",
+    "askSponsor": "Ask a sponsor to add money",
+    "history": "History",
+    "withdraw": "Withdraw"
+  },
+  "choosePlan": {
+    "title": "Choose a plan",
+    "lead": "Each plan pays partner clinics a fixed price per service, up to a number of uses each year.",
+    "loading": "Reading the plans…",
+    "none": "No plans are offered right now.",
+    "planName": "Plan {plan}",
+    "perYear": "Up to {max} times a year",
+    "join": "Join plan {plan}"
+  },
+  "services": {
+    "consult": "General consultation",
+    "malaria_test": "Malaria rapid test",
+    "blood_count": "Full blood count",
+    "antenatal": "Antenatal visit"
+  },
   "nav": {
     "back": "Back"
   },
