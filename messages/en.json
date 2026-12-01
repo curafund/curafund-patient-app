@@ -42,6 +42,19 @@
     "privacyBody": "CuraFund never asks for your name, phone number or diagnosis. A payment records only the plan, the clinic, the service and the price."
   },
   "withdraw": {
+    "title": "Withdraw",
+    "lead": "Move money from your plan back to your own CuraFund account. It then no longer pays for care at clinics.",
+    "loading": "Reading your balance…",
+    "trustExplain": "Your account cannot receive USDC yet. Allowing it sets aside 0.5 XLM of your account's network funds, which you get back if you remove it later.",
+    "trust": "Let my account hold USDC",
+    "noAsset": "This copy of the app does not know which USDC to withdraw to, so withdrawing is off.",
+    "amountLabel": "Amount in USDC",
+    "amountHint": "For example 10 or 2.50",
+    "after": "Your plan balance after:",
+    "tooMuchShort": "more than you have",
+    "send": "Withdraw {amount}",
+    "sendEmpty": "Withdraw",
+    "done": "Withdrew {amount} to your account.",
     "noTrustline": "Your account cannot receive USDC yet. Use \"Let my account hold USDC\" first.",
     "tooMuch": "That is more than your plan balance. Enter a smaller amount."
   },
