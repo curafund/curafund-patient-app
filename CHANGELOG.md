@@ -6,6 +6,11 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- M4 Wave-ready:
+  - `SECURITY.md` points to the shared threat model in `curafund-contracts`.
+  - 8 issues (#3 to #10) written from the threat model, the project plan's starter issues and recorded gaps, each with files, acceptance criteria and a complexity label (25 across the three repos).
+  - The issue standard and task form follow Drips' guide for maintainers: Trivial, Medium and High complexity, and what a pull request must include.
+
 - M3 patient app, against the testnet contracts:
   - The patient's key made on the phone and kept in `expo-secure-store` behind the phone's lock; Friendbot funding on testnet.
   - Choose plan, My plan (balance, uses left, waiting claims refreshed every 10 seconds), My code (QR at full brightness), Review claim (approve or decline), Ask a sponsor (SEP-7 link and QR), Withdraw (with the USDC trustline) and History (by month, with totals).
