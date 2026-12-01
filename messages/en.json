@@ -17,7 +17,12 @@
     "exampleAfter": "375000000",
     "approve": "Approve and pay {amount}",
     "decline": "Decline",
-    "exampleNote": "This is an example. Buttons work once the CuraFund contracts are live on testnet.",
+    "exampleNote": "This is an example of a claim. Yours appear on your plan's home screen.",
+    "create": "Create my CuraFund account",
+    "creating": "Creating your account…",
+    "createNote": "Your key is made on this phone and kept behind its screen lock. No name, phone number or health detail is asked for.",
+    "createFailed": "Your account could not be created. Check your connection and try again.",
+    "unconfigured": "This copy of the app is not connected to the CuraFund contracts yet.",
     "stepsTitle": "How it works",
     "steps": [
       {
@@ -35,6 +40,23 @@
     ],
     "privacyTitle": "Your health stays private",
     "privacyBody": "CuraFund never asks for your name, phone number or diagnosis. A payment records only the plan, the clinic, the service and the price."
+  },
+  "withdraw": {
+    "noTrustline": "Your account cannot receive USDC yet. Use \"Let my account hold USDC\" first.",
+    "tooMuch": "That is more than your plan balance. Enter a smaller amount."
+  },
+  "sponsor": {
+    "sponsorBalance": "This sponsor's account holds less USDC than you asked for. Ask for a smaller amount, or ask them to add USDC first."
+  },
+  "tx": {
+    "preparing": "Checking with the CuraFund contract…",
+    "signing": "Unlock your key to sign.",
+    "submitted": "Sent. Waiting for the network to confirm…",
+    "confirmed": "Done.",
+    "failed": "The network did not accept this. Check your connection and try again."
+  },
+  "nav": {
+    "back": "Back"
   },
   "keys": {
     "unlockPrompt": "Unlock your CuraFund key to sign",

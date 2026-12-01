@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { Buffer } from "buffer";
-import { TESTNET_PASSPHRASE, readNetworkConfig, readPlanIds, toClaimView } from "@/lib/stellar";
+import { KeyUnavailableError } from "@/lib/keys";
+import { TESTNET_PASSPHRASE, TxFailure, readNetworkConfig, readPlanAsset, readPlanIds, toClaimView, toTxFailure } from "@/lib/stellar";
+import messages from "@/messages/en.json";
 
 const REGISTRY = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const WALLET = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
@@ -93,5 +95,38 @@ describe("toClaimView", () => {
         status: { tag: "Pending", values: undefined },
       }),
     ).toMatchObject({ id: 3n, planId: "basic", amount: 50_000_000n, receiptHash: "0f".repeat(32), status: "Pending" });
+  });
+});
+
+describe("toTxFailure", () => {
+  it("translates a contract error from a failed simulation", () => {
+    const failure = toTxFailure(new Error("HostError: Error(Contract, #10)"));
+    expect(failure.code).toBe(10);
+    expect(failure.message).toBe(messages.errors.wallet["10"]);
+  });
+
+  it("explains a cancelled unlock and a network failure without a code", () => {
+    expect(toTxFailure(new KeyUnavailableError("User canceled"))).toMatchObject({ code: null, message: messages.keys.cancelled });
+    expect(toTxFailure(new TypeError("fetch failed"))).toMatchObject({ code: null, message: messages.tx.failed });
+  });
+
+  it("keeps an existing failure as it is", () => {
+    const failure = new TxFailure("already translated", 9);
+    expect(toTxFailure(failure)).toBe(failure);
+  });
+});
+
+describe("readPlanAsset", () => {
+  it("reads CODE:ISSUER", () => {
+    expect(readPlanAsset(" USDC:GDKD5RVRP6UISC3QIIPD6RKE33MPGCAPTGKY5XVBTOX2XF2YEDPZMNSP ")).toEqual({
+      code: "USDC",
+      issuer: "GDKD5RVRP6UISC3QIIPD6RKE33MPGCAPTGKY5XVBTOX2XF2YEDPZMNSP",
+    });
+  });
+
+  it("refuses a missing issuer, a contract id or nothing", () => {
+    expect(readPlanAsset("USDC")).toBeNull();
+    expect(readPlanAsset("USDC:CCTAPOYOADE43K7GLTMJK27AOCMU5PUK6VWAISI5MGH26ZWNICLJKA3R")).toBeNull();
+    expect(readPlanAsset(undefined)).toBeNull();
   });
 });
