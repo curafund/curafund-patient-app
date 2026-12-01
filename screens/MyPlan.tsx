@@ -156,6 +156,7 @@ export function MyPlan() {
           </Card>
 
           <Button label={t.myCode} onPress={() => go({ name: "code" })} />
+          <Button label={t.askSponsor} variant="outline" onPress={() => go({ name: "sponsor" })} />
 
         </View>
       )}

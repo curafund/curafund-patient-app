@@ -3,6 +3,7 @@ import { ActivityIndicator, View, useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationProvider, useNavigation } from "@/components/Navigation";
 import { PatientSessionProvider, usePatient } from "@/components/PatientSession";
+import { AskSponsor } from "@/screens/AskSponsor";
 import { ChoosePlan } from "@/screens/ChoosePlan";
 import { MyCode } from "@/screens/MyCode";
 import { MyPlan } from "@/screens/MyPlan";
@@ -50,6 +51,8 @@ function PatientScreens() {
       return <MyCode />;
     case "review":
       return <ReviewClaim claimId={route.claimId} />;
+    case "sponsor":
+      return <AskSponsor />;
     default:
       return <MyPlan />;
   }
