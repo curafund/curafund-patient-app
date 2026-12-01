@@ -237,12 +237,20 @@ const PARALLEL_REQUESTS = 4;
  */
 const RETENTION_MARGIN_LEDGERS = 1_000;
 
-/** The patient's wallet events the RPC still holds (about 7 days), in ledger order. */
-export async function patientEvents(contracts: Contracts, patient: string): Promise<WalletEvent[]> {
+/** About one hour of ledgers, for the frequent refresh on My plan. */
+export const RECENT_LEDGERS = 720;
+
+/**
+ * The patient's wallet events the RPC still holds (about 7 days), in ledger
+ * order; only the last `recentLedgers` when given, for frequent refreshes.
+ */
+export async function patientEvents(contracts: Contracts, patient: string, recentLedgers?: number): Promise<WalletEvent[]> {
   const server = rpcServer(contracts.config);
   const filters = patientEventFilters(contracts.wallet.options.contractId, patient);
   const health = await server.getHealth();
-  const windows = ledgerWindows(health.oldestLedger + RETENTION_MARGIN_LEDGERS, health.latestLedger + 1);
+  const oldest = health.oldestLedger + RETENTION_MARGIN_LEDGERS;
+  const start = recentLedgers === undefined ? oldest : Math.max(oldest, health.latestLedger - recentLedgers);
+  const windows = ledgerWindows(start, health.latestLedger + 1);
 
   const readWindow = async ([startLedger, endLedger]: [number, number]): Promise<WalletEvent[]> => {
     const found: WalletEvent[] = [];
