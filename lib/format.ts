@@ -57,3 +57,21 @@ export function shortAddress(address: string): string {
   if (!/^[GC][A-Z2-7]{55}$/.test(address)) return address;
   return `${address.slice(0, 4)}…${address.slice(-4)}`;
 }
+
+/**
+ * A ledger timestamp (seconds since the Unix epoch) as a UTC date and time,
+ * e.g. `1767225600n` -> `"2026-01-01 00:00 UTC"`. Yearly limits count UTC
+ * years, so times are shown in UTC to match them.
+ */
+export function formatUtcTime(seconds: bigint): string {
+  if (seconds < 0n) throw new RangeError(`invalid timestamp ${seconds.toString()}`);
+  const iso = new Date(Number(seconds) * 1000).toISOString();
+  return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+}
+
+/** An RPC event time (ISO 8601) in the same form as `formatUtcTime`. */
+export function formatEventTime(iso: string): string {
+  const millis = Date.parse(iso);
+  if (Number.isNaN(millis)) throw new RangeError(`invalid time "${iso}"`);
+  return formatUtcTime(BigInt(Math.floor(millis / 1000)));
+}

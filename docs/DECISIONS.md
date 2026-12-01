@@ -2,6 +2,51 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-01: Screens checked in the browser, not with component tests
+
+- Status: accepted
+- Context: the M0 decision left component tests (`jest-expo` or React Native Testing Library) to M3.
+- Decision: no component test framework yet. The rules screens rely on live in `lib/` with Vitest tests; every screen was checked end to end on the web build in headless Edge against testnet, at 360 and 1280 px in light and dark mode; CI bundles both the web and the Android app.
+- Reason: a second test runner with its own React Native mocks is a large addition, and the browser runs test the real contracts, which mocks cannot.
+- Consequences: those browser runs are not yet in CI. Adding them (or component tests) is a good starter issue.
+
+## 2026-12-01: Navigation without a library
+
+- Status: accepted
+- Decision: a small stack in `components/Navigation.tsx` with Android's back button, instead of Expo Router or React Navigation.
+- Reason: eight screens, no deep links and no tabs; a library would add dependencies and native modules for little.
+- Consequences: deep links (for example opening a claim from a notification) will need a router; switch then.
+
+## 2026-12-01: Offered plans and the plan asset come from configuration
+
+- Status: accepted
+- Context: the registry cannot list its plans, and plan events reach back only about 7 days; withdrawing to the patient's account needs the classic asset (code and issuer), while the wallet only stores the asset's contract id.
+- Decision: `EXPO_PUBLIC_PLAN_IDS` lists the offered plan ids; `EXPO_PUBLIC_PLAN_ASSET` holds `CODE:ISSUER` from `deployments/testnet.json`.
+- Consequences: a new plan needs a new app build until the registry can list plans (a candidate contracts issue).
+
+## 2026-12-01: Token errors get their own messages
+
+- Status: accepted
+- Context: `fund` and `withdraw` move USDC through the token contract, whose error codes overlap the wallet's: 10 is the token's insufficient balance and 13 its missing trustline, but the wallet's own 10 and 13 mean other things.
+- Decision: when building a sponsor link, 10 means the sponsor holds too little USDC; on withdraw, 13 means the patient's account has no USDC trustline and 10 means more than the plan balance. Each has its own sentence.
+- Consequences: if the wallet ever raises 10 or 13 from these functions itself, the mapping must be revisited.
+
+## 2026-12-01: Every RPC request has a 30-second limit
+
+- Status: accepted
+- Context: the SDK's HTTP client waits forever by default; during testing one dropped request left a screen loading indefinitely.
+- Decision: `rpcServer()` in `lib/stellar.ts` sets a 30-second timeout on every request it makes.
+- Consequences: contract calls made through the generated clients use the SDK's own server without this limit; a starter issue can pass a configured server to them.
+
+## 2026-11-30: The patient's key lives on the phone
+
+- Status: accepted (chosen by the project owner)
+- Context: the patient signs claim approvals, so whoever holds the key controls the plan money. Stellar Wallets Kit is web only.
+- Options: a key made on the phone and kept in secure storage behind the phone's lock; WalletConnect to a mobile wallet such as LOBSTR; a SEP-7 hand-off to another wallet app for each signature.
+- Decision: the app creates the key on the phone and keeps it in `expo-secure-store`, which asks for the phone's fingerprint, face or PIN before the key is read. On testnet the account is funded by Friendbot.
+- Reason: patients need no second app and no crypto knowledge; it works on a mid-range Android phone; there is no external WalletConnect account to run.
+- Consequences: a lost or reset phone loses access to the key, so a recovery path (a backup phrase or a sponsor-held recovery signer) is required before mainnet; it is an open question for M4's threat model. Mainnet accounts cannot be funded by Friendbot and will need sponsored reserves. The web build stores the key in the browser and is a testnet preview only.
+
 ## 2026-11-30: The sponsor link is built for one sponsor
 
 - Status: accepted

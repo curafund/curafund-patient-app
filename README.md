@@ -18,9 +18,16 @@ flowchart LR
 
 ## Status
 
-Milestone **M0 (bootstrap) done**: Expo SDK 58 project, design direction and tokens ([`docs/DESIGN.md`](docs/DESIGN.md)) with contrast tests, screen specification ([`docs/SCREENS.md`](docs/SCREENS.md)), exact money parsing and formatting, testnet-only network configuration, plain-language contract errors, the welcome screen, and CI.
+Milestone **M3 (patient app) done** against the testnet contracts:
 
-Next is **M3**: wallet connection, plan, QR code, claim approval, balance and sponsor link against the testnet contracts, once `curafund-contracts` M1 is deployed. See [`HANDOFF.md`](HANDOFF.md).
+- **Create my CuraFund account**: the key is made on the phone and kept behind its fingerprint, face or PIN; on testnet Friendbot funds the account.
+- **Choose plan** and **My plan**: join a plan, then see the balance, the uses left this year per service, and claims waiting for you (they appear within 10 seconds).
+- **My code**: a QR code of your address for the clinic to scan, at full screen brightness.
+- **Review claim**: clinic, service, price and your balance after, with equal "Approve and pay" and "Decline" buttons.
+- **Ask a sponsor**: a SEP-7 link and QR code that a relative or employer signs in their own Stellar wallet.
+- **Withdraw** and **History**: move money back to your account; see money in and out by month.
+
+Earlier: M0 set up the project, design ([`docs/DESIGN.md`](docs/DESIGN.md)), screen specification ([`docs/SCREENS.md`](docs/SCREENS.md)) and CI. See [`HANDOFF.md`](HANDOFF.md) for what comes next.
 
 Testnet only. No real money moves.
 
@@ -36,14 +43,30 @@ cp .env.example .env
 npx expo start
 ```
 
-Scan the QR code from the terminal with Expo Go, or press `w` to open the web build in a browser. The checks CI runs:
+Scan the QR code from the terminal with Expo Go, or press `w` to open the web build in a browser. `.env.example` already holds the testnet contract ids, the offered plan and the plan asset from `curafund-contracts/deployments/testnet.json`.
+
+The web build is a testnet preview for development: it keeps the key in the browser's storage, so never use it with real money.
+
+### Trying a visit on testnet
+
+1. Open the app, tap **Create my CuraFund account**, then **Choose a plan** and join `basic`.
+2. Fund the plan: **Ask a sponsor** makes a link for any Stellar wallet, or run `fund` from the contracts repo's `scripts/visit-testnet.sh` identities.
+3. Show **My code** to the clinic web app (`curafund-clinic-web`) and let it request a consultation.
+4. The claim appears on **My plan** within 10 seconds: open it and approve.
+
+### Checks
+
+The checks CI runs:
 
 ```bash
 npm run lint
 npm run typecheck
 npm test
 npx expo export --platform web
+npx expo export --platform android --output-dir dist/android
 ```
+
+`scripts/generate-bindings.sh REGISTRY_ID WALLET_ID` regenerates the typed contract clients in `lib/contracts/` after a contract upgrade (needs the Stellar CLI).
 
 ## Documents
 
