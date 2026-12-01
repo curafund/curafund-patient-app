@@ -9,6 +9,7 @@ import { MyCode } from "@/screens/MyCode";
 import { MyPlan } from "@/screens/MyPlan";
 import { ReviewClaim } from "@/screens/ReviewClaim";
 import { Welcome } from "@/screens/Welcome";
+import { Withdraw } from "@/screens/Withdraw";
 import { paletteFor } from "@/lib/theme";
 
 export default function App() {
@@ -53,6 +54,8 @@ function PatientScreens() {
       return <ReviewClaim claimId={route.claimId} />;
     case "sponsor":
       return <AskSponsor />;
+    case "withdraw":
+      return <Withdraw />;
     default:
       return <MyPlan />;
   }
