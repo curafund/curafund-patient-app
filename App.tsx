@@ -4,6 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationProvider, useNavigation } from "@/components/Navigation";
 import { PatientSessionProvider, usePatient } from "@/components/PatientSession";
 import { ChoosePlan } from "@/screens/ChoosePlan";
+import { MyCode } from "@/screens/MyCode";
 import { MyPlan } from "@/screens/MyPlan";
 import { Welcome } from "@/screens/Welcome";
 import { paletteFor } from "@/lib/theme";
@@ -44,6 +45,8 @@ function PatientScreens() {
   switch (route.name) {
     case "choosePlan":
       return <ChoosePlan />;
+    case "code":
+      return <MyCode />;
     default:
       return <MyPlan />;
   }
