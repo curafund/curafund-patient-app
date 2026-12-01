@@ -148,6 +148,8 @@ export function MyPlan() {
             </View>
           </Card>
 
+          <Button label={t.myCode} onPress={() => go({ name: "code" })} />
+
         </View>
       )}
     </Screen>

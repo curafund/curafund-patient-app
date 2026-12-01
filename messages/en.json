@@ -84,6 +84,13 @@
     "perYear": "Up to {max} times a year",
     "join": "Join plan {plan}"
   },
+  "myCode": {
+    "title": "My code",
+    "lead": "Show this to the clinic's front desk. They scan it to see your plan and ask for a payment, which you then approve on this phone.",
+    "qrLabel": "QR code of your CuraFund address, for the clinic to scan",
+    "addressLabel": "Your CuraFund address, if the clinic types it",
+    "privacy": "The code holds only your CuraFund address: no name, phone number or health detail."
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",
