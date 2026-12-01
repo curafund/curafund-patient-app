@@ -2,6 +2,15 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-01: The patient app's web build stays a developer preview (T7)
+
+- Status: accepted
+- Context: The web build keeps the patient's secret key in the browser's `localStorage`, with no fingerprint or PIN (`THREAT_MODEL.md`, T7).
+- Options: remove the web build; keep it for developers with a visible warning.
+- Decision: keep it as a testnet developer preview. Every screen shows a warning that it is not for patients, and it is never linked from anything a patient sees.
+- Reason: contributors test screens in a browser without a phone, which is how M3 was verified; patients only ever get the phone app.
+- Consequences: [patient-app#13](https://github.com/curafund/curafund-patient-app/issues/13) adds the warning. A mainnet build must not include the web target.
+
 ## 2026-12-01: Screens checked in the browser, not with component tests
 
 - Status: accepted
