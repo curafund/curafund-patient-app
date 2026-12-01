@@ -27,7 +27,7 @@ Run the app on a real Android phone with Expo Go: create an account and check th
 ## Open questions
 
 - Key recovery before mainnet: a lost phone loses the key (backup phrase or a sponsor-held recovery signer). For M4's threat model.
-- `withdraw` lets a patient move sponsor money back out; the PRD says sponsors want money to go to care.
+- Decided 2026-12-01: `withdraw` gets an admin-set monthly cap (curafund-contracts#14, then #12 here); the web build stays a developer preview with a warning (#13).
 - Mainnet accounts cannot use Friendbot; they need sponsored reserves.
 
 ## Things that will bite you
