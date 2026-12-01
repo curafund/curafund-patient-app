@@ -157,6 +157,7 @@ export function MyPlan() {
 
           <Button label={t.myCode} onPress={() => go({ name: "code" })} />
           <Button label={t.askSponsor} variant="outline" onPress={() => go({ name: "sponsor" })} />
+          <Button label={t.history} variant="outline" onPress={() => go({ name: "history" })} />
           <Button label={t.withdraw} variant="outline" onPress={() => go({ name: "withdraw" })} />
 
         </View>
