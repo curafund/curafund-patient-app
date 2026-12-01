@@ -20,4 +20,9 @@ describe("qrShape", () => {
   it("differs for different addresses", () => {
     expect(qrShape("GCB3OXXCA7ZO3DWCOBGJNILSBQFBHOPTULH7VUO7N4QIYLZWCKHX2EDB").path).not.toBe(shape.path);
   });
+
+  it("uses fewer modules at level L for a long sponsor link", () => {
+    const link = `web+stellar:tx?xdr=${"A".repeat(1500)}`;
+    expect(qrShape(link, "L").size).toBeLessThan(qrShape(link, "M").size);
+  });
 });

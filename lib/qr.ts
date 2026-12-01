@@ -13,9 +13,13 @@ export interface QrShape {
   dark: number;
 }
 
-/** Encodes `text` with error correction M (15%), enough for a phone screen with glare. */
-export function qrShape(text: string): QrShape {
-  const code = makeQrCode(0, "M");
+/**
+ * Encodes `text`. Error correction M (15%) suits a short address on a
+ * phone screen with glare; long texts such as a sponsor link use L (7%)
+ * for fewer, larger modules.
+ */
+export function qrShape(text: string, level: "L" | "M" = "M"): QrShape {
+  const code = makeQrCode(0, level);
   code.addData(text, "Byte");
   code.make();
   const size = code.getModuleCount();

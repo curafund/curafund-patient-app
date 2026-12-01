@@ -108,6 +108,24 @@
     "alreadyDeclined": "You already declined this claim.",
     "backHome": "Back to my plan"
   },
+  "askSponsor": {
+    "title": "Ask a sponsor",
+    "lead": "A relative or employer can add money to your plan from their own Stellar wallet. Make a link for them: they open it in their wallet, check it and sign.",
+    "sponsorLabel": "Sponsor's Stellar address",
+    "sponsorHint": "Starts with G and has 56 characters. Ask the sponsor to send it to you.",
+    "amountLabel": "Amount in USDC",
+    "amountHint": "For example 25 or 12.50",
+    "build": "Make the link",
+    "badAddress": "This is not a Stellar address. Check it with the sponsor.",
+    "sameAddress": "This is your own CuraFund address. Enter the sponsor's address.",
+    "badAmount": "Enter an amount greater than zero, with at most 7 decimals.",
+    "ready": "Link ready: {amount} for your plan.",
+    "qrLabel": "QR code of the sponsor link, for the sponsor's wallet to scan",
+    "share": "Share the link",
+    "shareMessage": "Please add {amount} to my CuraFund health plan. Open this in your Stellar wallet: {link}",
+    "shareFailed": "The link could not be shared from this phone. Copy it from below instead.",
+    "validity": "The link works for 24 hours, until the sponsor's account makes another payment first. Then make a new one."
+  },
   "services": {
     "consult": "General consultation",
     "malaria_test": "Malaria rapid test",
