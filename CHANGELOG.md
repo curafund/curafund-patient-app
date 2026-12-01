@@ -6,6 +6,20 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- M3 patient app, against the testnet contracts:
+  - The patient's key made on the phone and kept in `expo-secure-store` behind the phone's lock; Friendbot funding on testnet.
+  - Choose plan, My plan (balance, uses left, waiting claims refreshed every 10 seconds), My code (QR at full brightness), Review claim (approve or decline), Ask a sponsor (SEP-7 link and QR), Withdraw (with the USDC trustline) and History (by month, with totals).
+  - Transactions with four states and plain-language errors, including the token contract's errors on sponsor links and withdrawals.
+  - Typed contract clients generated from testnet (`scripts/generate-bindings.sh`).
+  - CI bundles the Android app with Hermes as well as the web build.
+  - 65 tests (from 28).
+
+### Fixed
+
+- Type checking no longer reads the web export in `dist/`.
+
+### Added in M0
+
 - M0 bootstrap: Expo SDK 58 project (React Native 0.88, TypeScript, ESLint, Vitest), with a web target for CI bundling.
 - `docs/SCREENS.md` (screens with milestones, shared behaviour, contract error messages) and `docs/DESIGN.md` (family health card direction, palette checked for WCAG AA contrast, type, spacing, copy).
 - `lib/format.ts` (exact amounts, amount parsing, grouped and short addresses), `lib/stellar.ts` (testnet-only network and contract id configuration), `lib/errors.ts` (wallet error codes in plain language), `lib/theme.ts` (tokens), with 28 tests including a contrast check of every palette pair.
