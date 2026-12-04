@@ -2,19 +2,18 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-01 (M4 Wave-ready)
+Last updated: 2026-12-04 (real-phone run)
 
 ## Status
 
-Current milestone: M4 Wave-ready done on branch `m4-wave-ready`; M0 and M3 merged into `main`.
-Open issues: 8 here (#3 to #10), 25 across CuraFund, each with editable files, testable acceptance criteria and a `complexity:` label.
-App unchanged since M3: 65 tests, web and Android bundles; every screen verified on testnet in headless Edge, not yet on a real phone.
+Current milestone: M0, M3, M4 and the owner decisions merged into `main`. M3 is verified on a real phone.
+Open issues: 10 here (#3 to #13), 29 across CuraFund, each with editable files, testable acceptance criteria and a `complexity:` label.
+App unchanged since M3: 65 tests, web and Android bundles.
 
 ## Done in the last session
 
-- Issue standard and task form updated from Drips' "Creating Meaningful Issues" guide (Trivial, Medium and High complexity; what a pull request must include).
-- `SECURITY.md` links to the shared threat model.
-- The issues above, created on GitHub with `complexity: trivial | medium | high` labels.
+- Real-phone run on 2026-12-04, Android with Expo Go, testnet: the account was created with the phone's fingerprint or PIN prompt, joined `basic`, My code showed the QR code and raised the brightness; a sponsor funded 20 USDC, claim 15 (consult, 5 USDC) was approved with the lock prompt and paid on chain, History showed both, and a 1 USDC withdrawal added the trustline and arrived. No layout or error problems seen.
+- Not checked on the phone: the share menu on Ask a sponsor (checked in the browser in M3).
 
 ## In progress
 
@@ -22,11 +21,11 @@ App unchanged since M3: 65 tests, web and Android bundles; every screen verified
 
 ## Next step
 
-Run the app on a real Android phone with Expo Go: create an account and check the fingerprint or PIN prompt, scan My code with the clinic web app, approve. Then apply to Stellar Wave with the organization: one maintainer reachable during the wave week, issues reviewed within 24 hours, merged only with green CI and every acceptance criterion met (`docs/standards/05-waves-and-issues.md`).
+Apply to Stellar Wave with the organization: one maintainer reachable during the wave week, issues reviewed within 24 hours, merged only with green CI and every acceptance criterion met (`docs/standards/05-waves-and-issues.md`).
 
 ## Open questions
 
-- Key recovery before mainnet: a lost phone loses the key (backup phrase or a sponsor-held recovery signer). For M4's threat model.
+- Key recovery before mainnet: a lost phone loses the key (backup phrase or a sponsor-held recovery signer). Deferred with address rotation (T11) to the mainnet milestone.
 - Decided 2026-12-01: `withdraw` gets an admin-set monthly cap (curafund-contracts#14, then #12 here); the web build stays a developer preview with a warning (#13).
 - Mainnet accounts cannot use Friendbot; they need sponsored reserves.
 
