@@ -13,7 +13,7 @@ App unchanged since M3: 65 tests, web and Android bundles.
 ## Done in the last session
 
 - Real-phone run on 2026-12-04, Android with Expo Go, testnet: the account was created with the phone's fingerprint or PIN prompt, joined `basic`, My code showed the QR code and raised the brightness; a sponsor funded 20 USDC, claim 15 (consult, 5 USDC) was approved with the lock prompt and paid on chain, History showed both, and a 1 USDC withdrawal added the trustline and arrived. No layout or error problems seen.
-- Not checked on the phone: the share menu on Ask a sponsor (checked in the browser in M3).
+- Ask a sponsor on the phone: entering the sponsor's address and an amount opened the phone's share menu with the SEP-7 link and showed its QR code.
 
 ## In progress
 
