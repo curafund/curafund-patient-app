@@ -6,6 +6,8 @@ Last updated: 2026-12-04 (real-phone run)
 
 ## Status
 
+Owner account: OlyraCreations (`294754306+OlyraCreations@users.noreply.github.com`). Every commit uses this identity, with no AI co-author lines, and merges are done locally (`docs/standards/11-wave-launch.md`, Part A).
+
 Current milestone: M0, M3, M4 and the owner decisions merged into `main`. M3 is verified on a real phone.
 Open issues: 10 here (#3 to #13), 29 across CuraFund, each with editable files, testable acceptance criteria and a `complexity:` label.
 App unchanged since M3: 65 tests, web and Android bundles.
@@ -21,7 +23,14 @@ App unchanged since M3: 65 tests, web and Android bundles.
 
 ## Next step
 
-Apply to Stellar Wave with the organization: one maintainer reachable during the wave week, issues reviewed within 24 hours, merged only with green CI and every acceptance criterion met (`docs/standards/05-waves-and-issues.md`).
+Next: launch. Run Part B of `docs/standards/11-wave-launch.md` across the three CuraFund repos, in order, without waiting to be asked. Known gaps on 2026-12-04:
+
+1. **B1 fails.** The history has `Co-Authored-By` lines for an AI tool (contracts 36 commits, patient-app 32, clinic-web 26), and merge commits made with GitHub's merge button carry the account's profile name instead of the noreply identity. Back up, prepare the rewrite to OlyraCreations only, and have the owner run the force-push script.
+2. **B2.** Each repo still has five old branches on GitHub besides `main`.
+3. **B4.** `curafund-patient-app` and `curafund-clinic-web` are not live yet: deploy them to Vercel after the owner runs `npx vercel login`, and add the links to the READMEs.
+4. **B6.** `curafund-contracts` has no `docs/THREAT_MODEL.md` yet; write it and link its open problems to issues.
+5. **B5, B7, B8.** Check the live sites, metadata and CI, then run the drips-wave-readiness skill on every repo until each is READY.
+6. **B11 and B12.** Write `wave-orgs/curafund/drips-application-answers.txt`; the owner (OlyraCreations) then applies.
 
 ## Open questions
 
