@@ -6,6 +6,8 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Added
 
+- M3 verified on a real Android phone with Expo Go on testnet: account creation behind the phone's lock, enrolment, My code, approving a claim, History and withdrawing.
+
 - Decision: the web build stays a developer preview with a warning on every screen (T7); issues #12 (withdraw cap) and #13 (preview warning).
 
 - M4 Wave-ready:
