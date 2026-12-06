@@ -4,4 +4,4 @@ Report vulnerabilities privately through GitHub's "Report a vulnerability" butto
 
 Status: unaudited, testnet only. Do not use with real funds.
 
-Known threats to funds, patients and privacy, what stops them and what is still open are in [`curafund-contracts/THREAT_MODEL.md`](https://github.com/curafund/curafund-contracts/blob/main/THREAT_MODEL.md), which covers this app too.
+Known threats to funds, patients and privacy, what stops them and what is still open are in [`curafund-contracts/docs/THREAT_MODEL.md`](https://github.com/curafund/curafund-contracts/blob/main/docs/THREAT_MODEL.md), which covers this app too.
