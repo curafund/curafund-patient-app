@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View, useColorScheme, useWindowDimensions } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePatient } from "@/components/PatientSession";
 import { Button, MONO } from "@/components/ui";
 import { formatAmount } from "@/lib/format";
@@ -10,6 +10,7 @@ import messages from "@/messages/en.json";
 const t = messages.welcome;
 /** The first screen on a phone without a CuraFund account. */
 export function Welcome() {
+  const { bottom } = useSafeAreaInsets();
   const scheme = useColorScheme();
   const palette = paletteFor(scheme);
   const { width } = useWindowDimensions();
@@ -37,7 +38,7 @@ export function Welcome() {
         <Text accessibilityRole="alert" style={styles.banner}>
           {messages.site.testnetBanner}
         </Text>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: space.xxl + bottom }]}>
           <Text accessibilityRole="header" style={styles.h1}>
             {t.title}
           </Text>
