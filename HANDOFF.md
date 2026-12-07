@@ -2,7 +2,7 @@
 
 The state of this repo for whoever works on it next, human or agent. Rewrite this file at the end of every working session; do not append a diary. Keep it under one screen.
 
-Last updated: 2026-12-07 (launch: B1, B2, B4 and B6 done)
+Last updated: 2026-12-07
 
 ## Status
 
@@ -14,6 +14,7 @@ App unchanged since M3: 65 tests, web and Android bundles.
 
 ## Done in the last session
 
+- 2026-12-07 native design audit (Impeccable): labels, roles, touch targets and tokens all pass. Fixed: scroll content now clears the bottom safe-area inset and the iOS keyboard (`components/ui.tsx`, `screens/Welcome.tsx`). Not yet checked on a real phone; the web preview shows no change because its inset is 0.
 - Real-phone run on 2026-12-04, Android with Expo Go, testnet: the account was created with the phone's fingerprint or PIN prompt, joined `basic`, My code showed the QR code and raised the brightness; a sponsor funded 20 USDC, claim 15 (consult, 5 USDC) was approved with the lock prompt and paid on chain, History showed both, and a 1 USDC withdrawal added the trustline and arrived. No layout or error problems seen.
 - Ask a sponsor on the phone: entering the sponsor's address and an amount opened the phone's share menu with the SEP-7 link and showed its QR code.
 
