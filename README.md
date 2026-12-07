@@ -2,6 +2,8 @@
 
 Part of **CuraFund**. Mobile app for patients (React Native, Expo).
 
+**Developer preview (testnet, not for patients):** https://curafund-patient-app.vercel.app. The real app runs on the phone; see the web build note below.
+
 Patients (or relatives abroad) prepay a health plan in USDC that covers a set number of visits and services at partner clinics. At the clinic, the patient approves a visit and the clinic is paid from the plan straight away, without the patient carrying cash and without the clinic waiting weeks for reimbursement.
 
 This app is the patient's side: see what the plan still covers, show a QR code to the clinic, approve or decline each claim, and send sponsors a link to add money (SEP-7).
