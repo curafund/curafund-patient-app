@@ -17,7 +17,7 @@ import {
   useWindowDimensions,
   type TextInputProps,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import type { TxState } from "@/lib/stellar";
 import { fontSize, minTouch, paletteFor, radius, space, type Palette } from "@/lib/theme";
 import messages from "@/messages/en.json";
@@ -90,12 +90,19 @@ export function useStyles(): { s: Styles; p: Palette } {
 /** A screen: safe area, testnet banner, scrolling content and an optional back link. */
 export function Screen({ children, onBack }: { children: React.ReactNode; onBack?: () => void }) {
   const { s } = useStyles();
+  // The bottom inset goes inside the scroll content, so the last button
+  // scrolls clear of the home indicator instead of being cut off by it.
+  const { bottom } = useSafeAreaInsets();
   return (
     <SafeAreaView style={s.screen} edges={["top", "left", "right"]}>
       <Text accessibilityRole="alert" style={s.banner}>
         {messages.site.testnetBanner}
       </Text>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={[s.content, { paddingBottom: space.xl + bottom }]}
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         {onBack && (
           <Pressable accessibilityRole="button" onPress={onBack} style={s.back}>
             <Text style={s.backText}>{messages.nav.back}</Text>
