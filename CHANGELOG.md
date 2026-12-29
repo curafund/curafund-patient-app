@@ -4,6 +4,10 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+### Security
+
+- axios, css-what and domutils are held at patched versions (overrides) and node-forge is updated, which clears the high-severity advisories in the production dependencies.
+
 ### Added
 
 - M3 verified on a real Android phone with Expo Go on testnet: account creation behind the phone's lock, enrolment, My code, approving a claim, History and withdrawing.
