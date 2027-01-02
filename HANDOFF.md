@@ -24,7 +24,7 @@ App unchanged since M3: 65 tests, web and Android bundles.
 
 ## Next step
 
-`v0.1.0` is the first release, published by `.github/workflows/release.yml` when the tag is pushed. For the next one, move the `## [Unreleased]` notes in CHANGELOG.md under `## [x.y.z] - <date>`, merge, then tag `main`. Next: add `docs/roadmap.md` from the open issues.
+`v0.1.0` is the first release, published by `.github/workflows/release.yml` when the tag is pushed. For the next one, move the `## [Unreleased]` notes in CHANGELOG.md under `## [x.y.z] - <date>`, merge, then tag `main`. What comes next is in `docs/roadmap.md`.
 
 Next: launch. Run Part B of `docs/standards/11-wave-launch.md` across the three CuraFund repos, in order, without waiting to be asked. Known gaps on 2026-12-04:
 
