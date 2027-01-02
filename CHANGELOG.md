@@ -6,6 +6,7 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ### Security
 
+- `ws` and `ua-parser-js` are updated to patched versions in the lock file, which clears the remaining high-severity advisories.
 - axios, css-what and domutils are held at patched versions (overrides) and node-forge is updated, which clears the high-severity advisories in the production dependencies.
 
 ### Added
