@@ -82,6 +82,7 @@ npx expo export --platform android --output-dir dist/android
 | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) | The full project plan: every repo, milestones, starter issues |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | How this repo fits into CuraFund |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Dated decisions |
+| [`docs/roadmap.md`](docs/roadmap.md) | What comes next, by open issue |
 | [`docs/standards/`](docs/standards/) | Engineering standards shared by every CuraFund repo |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to pick an issue and open a pull request |
 | [`AGENTS.md`](AGENTS.md) | Rules for anyone, human or agent, changing this repo |
