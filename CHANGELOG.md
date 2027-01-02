@@ -4,6 +4,8 @@ All notable changes to this repo are recorded here. The format follows Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-02
+
 ### Security
 
 - `ws` and `ua-parser-js` are updated to patched versions in the lock file, which clears the remaining high-severity advisories.

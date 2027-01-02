@@ -20,6 +20,8 @@ flowchart LR
 
 ## Status
 
+Latest release: [v0.1.0](https://github.com/curafund/curafund-patient-app/releases/tag/v0.1.0).
+
 Milestone **M3 (patient app) done** against the testnet contracts:
 
 - **Create my CuraFund account**: the key is made on the phone and kept behind its fingerprint, face or PIN; on testnet Friendbot funds the account.
